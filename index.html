@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e96b16">
+
+<title>Christian Investment and Insurance | CII</title>
+
+<style>
+:root {
+    --orange: #e96b16;
+    --light-orange: #fff0e3;
+    --deep-orange: #bd4d08;
+    --white: #ffffff;
+    --text: #292929;
+    --muted: #777777;
+    --green: #18864b;
+    --border: #f0e5dc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf6;
+    color: var(--text);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+header {
+    background: white;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--deep-orange);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.header-actions button {
+    background: var(--light-orange);
+    padding: 10px;
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 18px;
+    padding-bottom: 100px;
+}
+
+.card {
+    background: white;
+    border-radius: 17px;
+    padding: 20px;
+    margin-bottom: 17px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(100,50,10,.04);
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+p {
+    line-height: 1.6;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #e96b16, #ffab55);
+    color: white;
+    padding: 27px 22px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    font-size: 25px;
+}
+
+.hero p {
+    color: white;
+    margin-top: 8px;
+}
+
+.balance {
+    background: var(--light-orange);
+    border-radius: 17px;
+    padding: 23px;
+    margin-bottom: 17px;
+}
+
+.balance strong {
+    display: block;
+    font-size: 30px;
+    color: var(--deep-orange);
+    margin: 10px 0;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border-radius: 11px;
+    background: var(--orange);
+    color: white;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.btn.secondary {
+    background: white;
+    color: var(--deep-orange);
+    border: 1px solid var(--orange);
+}
+
+.btn.dark {
+    background: #333;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin: 7px 0 15px;
+    background: white;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.level {
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 13px;
+    margin: 12px 0;
+}
+
+.level strong {
+    color: var(--deep-orange);
+    font-size: 19px;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--light-orange);
+    color: var(--deep-orange);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 10px 2px;
+    z-index: 20;
+}
+
+.menu button {
+    background: transparent;
+    color: #777;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu button span {
+    font-size: 20px;
+}
+
+.menu button.selected {
+    color: var(--orange);
+    font-weight: bold;
+}
+
+.notice {
+    background: #fff5e9;
+    padding: 13px;
+    border-left: 4px solid var(--orange);
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-size: 12px;
+}
+
+@media(min-width:700px) {
+    main {
+        padding: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        CII
+        <small>CHRISTIAN INVESTMENT AND INSURANCE</small>
+    </div>
+
+    <div class="header-actions">
+        <button onclick="showPage('notifications')">🔔</button>
+        <button onclick="showPage('help')">❔ Help</button>
+    </div>
+</header>
+
+<main>
+
+<!-- REGISTRATION -->
+
+<section id="registration" class="section active">
+    <div class="hero">
+        <h2>Welcome to CII 🌿</h2>
+        <p>A Christian Bible Reading, Membership and Rewards Application.</p>
+    </div>
+
+    <div class="card">
+        <h2>Create Your Account</h2>
+        <p>Please enter your information to begin.</p>
+
+        <label>Full Name</label>
+        <input id="fullName" placeholder="Enter your full name">
+
+        <label>Email Address</label>
+        <input id="email" type="email" placeholder="Enter your email">
+
+        <label>Phone Number</label>
+        <input id="phone" type="tel" placeholder="Enter your phone number">
+
+        <div class="notice">
+            You may register with your email address or phone number.
+            Both are not compulsory.
+        </div>
+
+        <button class="btn" onclick="continueRegistration()">
+            CONTINUE
+        </button>
+    </div>
+</section>
+
+<!-- BANK DETAILS -->
+
+<section id="bankSetup" class="section">
+    <div class="card">
+        <h2>Bank Account Registration</h2>
+
+        <label>Bank Name</label>
+        <input id="bankName" placeholder="Enter your bank name">
+
+        <label>Account Holder's Full Name</label>
+        <input id="accountName" placeholder="Enter account holder's name">
+
+        <label>Bank Account Number</label>
+        <input id="accountNumber" placeholder="Enter account number">
+
+        <div class="notice">
+            Please carefully check your bank account information before
+            continuing. Make sure your bank name, account name and account
+            number are correct.
+        </div>
+
+        <button class="btn" onclick="completeRegistration()">
+            REVIEW AND CONTINUE
+        </button>
+    </div>
+</section>
+
+<!-- WELCOME -->
+
+<section id="welcome" class="section">
+    <div class="hero">
+        <h2>📖 Welcome to CII</h2>
+        <p>May God's Word strengthen your faith and guide your daily life.</p>
+    </div>
+
+    <div class="card">
+        <h2 id="welcomeName">Welcome!</h2>
+        <p>
+            We are delighted to have you with us. Christian Investment
+            and Insurance encourages Bible reading, spiritual growth and
+            a stronger connection with Christianity.
+        </p>
+        <br>
+        <h3>Your CII Journey</h3>
+        <p>
+            Explore your membership level, read daily Bible verses,
+            complete Bible activities and receive important Christian
+            messages.
+        </p>
+        <button class="btn" onclick="enterDashboard()">
+            I'VE READ AND UNDERSTAND — CONTINUE
+        </button>
+    </div>
+</section>
+
+<!-- HOME DASHBOARD -->
+
+<section id="home" class="section">
+    <div class="hero">
+        <h2 id="greeting">Welcome to CII!</h2>
+        <p id="memberLevel">Level 0 Member</p>
+        <p>May God's grace be with you today.</p>
+    </div>
+
+    <div class="balance">
+        <p>Available Balance</p>
+        <strong>₦0.00</strong>
+        <p>Your account balance will appear here.</p>
+        <button class="btn" onclick="showPage('fund')">
+            FUND YOUR WALLET
+        </button>
+    </div>
+
+    <button class="btn" onclick="showPage('withdrawal')">
+        FUNDS WITHDRAWAL
+    </button>
+
+    <div class="card">
+        <h3>📖 Daily Bible Reading</h3>
+        <p>Take time today to read God's Word and strengthen your faith.</p>
+        <button class="btn secondary" onclick="showPage('bible')">
+            OPEN BIBLE SECTION
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>🌱 Balance Growth Reward</h3>
+        <p>Review your eligible balance and proposed six-month growth terms.</p>
+        <button class="btn secondary" onclick="showPage('growth')">
+            VIEW BALANCE GROWTH
+        </button>
+    </div>
+</section>
+
+<!-- FUND WALLET -->
+
+<section id="fund" class="section">
+    <div class="card">
+        <h2>Fund Your Wallet</h2>
+        <p>Select your preferred membership level.</p>
+
+        <div id="levels"></div>
+
+        <div class="notice">
+            Payments will only be activated through the approved CII
+            Paystack account after secure backend integration.
+        </div>
+    </div>
+</section>
+
+<!-- BIBLE -->
+
+<section id="bible" class="section">
+    <div class="hero">
+        <h2>📖 Bible Reading</h2>
+        <p>Read God's Word. Grow in faith. Live with purpose.</p>
+    </div>
+
+    <div class="card">
+        <h2>Daily Bible Activities</h2>
+        <p>Your daily reading activities will appear here according to
+        your membership level.</p>
+
+        <div class="notice">
+            Bible verses, questions and answers will be automatically
+            distributed from the administrator's scheduled content.
+        </div>
+
+        <p>No reading activities have been scheduled yet.</p>
+    </div>
+</section>
+
+<!-- TRANSACTIONS -->
+
+<section id="transactions" class="section">
+    <div class="card">
+        <h2>Transactions</h2>
+        <p>Your account transaction history will appear here.</p>
+
+        <div class="notice">
+            No transactions are available yet.
+        </div>
+    </div>
+</section>
+
+<!-- BALANCE GROWTH -->
+
+<section id="growth" class="section">
+    <div class="card">
+        <h2>Balance Growth Reward</h2>
+        <span class="badge">Proposed six-month programme</span>
+
+        <p>
+            Eligible available funds may qualify for a proposed
+            20% Balance Growth Reward after six consecutive months,
+            subject to approved funding and applicable terms.
+        </p>
+
+        <div class="notice">
+            The proposed reward is not a guaranteed return. It will
+            only be activated after the required legal, regulatory
+            and funding arrangements are established.
+        </div>
+
+        <h3>Examples</h3>
+        <p>₦10,000 — Proposed reward: ₦2,000</p>
+        <p>₦50,000 — Proposed reward: ₦10,000</p>
+        <p>₦100,000 — Proposed reward: ₦20,000</p>
+        <p>₦500,000 — Proposed reward: ₦100,000</p>
+        <p>₦1,000,000 — Proposed reward: ₦200,000</p>
+    </div>
+</section>
+
+<!-- WITHDRAWAL -->
+
+<section id="withdrawal" class="section">
+    <div class="card">
+        <h2>Funds Withdrawal</h2>
+        <p>Review the proposed weekly withdrawal limits.</p>
+
+        <div id="withdrawalRules"></div>
+
+        <div class="notice">
+            Withdrawal requests and actual bank transfers will only
+            operate after secure financial backend integration.
+        </div>
+
+        <label>Withdrawal Amount</label>
+        <input type="number" placeholder="Enter amount">
+
+        <button class="btn" onclick="alert('Withdrawal processing will be activated after backend integration.')">
+            SUBMIT WITHDRAWAL REQUEST
+        </button>
+    </div>
+</section>
+
+<!-- NOTIFICATIONS -->
+
+<section id="notifications" class="section">
+    <div class="card">
+        <h2>Notifications 🔔</h2>
+        <p>Your Bible reminders, account updates and announcements
+        will appear here.</p>
+        <div class="notice">You have no notifications yet.</div>
+    </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="section">
+    <div class="card">
+        <h2>Settings</h2>
+
+        <button class="btn secondary" onclick="showPage('profile')">👤 User Profile</button>
+        <button class="btn secondary" onclick="showPage('security')">🔐 Security</button>
+        <button class="btn secondary" onclick="showPage('statement')">📄 Statement of Account</button>
+        <button class="btn secondary" onclick="showPage('help')">💬 Customer Support</button>
+        <button class="btn secondary" onclick="showPage('bankSettings')">🏦 Bank Settings</button>
+        <button class="btn secondary" onclick="showPage('referral')">🔗 Referral</button>
+        <button class="btn secondary" onclick="logout()">Log Out</button>
+        <button class="btn dark" onclick="deleteAccount()">Delete Account</button>
+    </div>
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile" class="section">
+    <div class="card">
+        <h2>User Profile</h2>
+        <p id="profileDetails">Your profile information will appear here.</p>
+    </div>
+</section>
+
+<!-- SECURITY -->
+
+<section id="security" class="section">
+    <div class="card">
+        <h2>Security</h2>
+        <p>Password and PIN management will be available through the secure account system.</p>
+    </div>
+</section>
+
+<!-- STATEMENT -->
+
+<section id="statement" class="section">
+    <div class="card">
+        <h2>Statement of Account</h2>
+        <p>Your financial statement will appear here after backend integration.</p>
+    </div>
+</section>
+
+<!-- BANK SETTINGS -->
+
+<section id="bankSettings" class="section">
+    <div class="card">
+        <h2>Bank Settings</h2>
+        <p>Your registered bank information will appear here.</p>
+    </div>
+</section>
+
+<!-- REFERRAL -->
+
+<section id="referral" class="section">
+    <div class="card">
+        <h2>Referral Programme</h2>
+        <p>Your personal referral link and referral history will appear here.</p>
+        <div class="notice">
+            Referral bonuses are proposed and will only be activated
+            under an approved funding and eligibility arrangement.
+        </div>
+    </div>
+</section>
+
+<!-- HELP -->
+
+<section id="help" class="section">
+    <div class="card">
+        <h2 id="helpGreeting">Hello! How can we help you today?</h2>
+
+        <p>Our customer support team is available to assist you.</p>
+
+        <a href="https://wa.me/14254749485" style="text-decoration:none">
+            <button class="btn">CONTACT US ON WHATSAPP</button>
+        </a>
+
+        <br>
+        <p>Customer Support Email:</p>
+        <strong>tgod14126@gmail.com</strong>
+    </div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="menu" id="navigation">
+    <button class="selected" onclick="showPage('home',this)">
+        <span>🏠</span>Home
+    </button>
+
+    <button onclick="showPage('bible',this)">
+        <span>📖</span>Bible
+    </button>
+
+    <button onclick="showPage('transactions',this)">
+        <span>📊</span>Transactions
+    </button>
+
+    <button onclick="showPage('growth',this)">
+        <span>🌱</span>Balance Growth
+    </button>
+
+    <button onclick="showPage('settings',this)">
+        <span>⚙️</span>Settings
+    </button>
+</nav>
+
+<script>
+
+let member = {
+    name: "",
+    email: "",
+    phone: "",
+    bank: "",
+    accountName: "",
+    accountNumber: "",
+    level: 0
+};
+
+const membershipLevels = [
+    {level:0, amount:0},
+    {level:1, amount:20250},
+    {level:2, amount:60000},
+    {level:3, amount:150000},
+    {level:4, amount:450000},
+    {level:5, amount:1150000},
+    {level:6, amount:3000000}
+];
+
+const withdrawalLimits = [
+    {level:0, amount:"Not eligible"},
+    {level:1, amount:"₦5,000"},
+    {level:2, amount:"₦10,000"},
+    {level:3, amount:"₦30,000"},
+    {level:4, amount:"₦80,000"},
+    {level:5, amount:"₦220,000"},
+    {level:6, amount:"₦440,000"}
+];
+
+function continueRegistration() {
+    member.name = document.getElementById("fullName").value.trim();
+    member.email = document.getElementById("email").value.trim();
+    member.phone = document.getElementById("phone").value.trim();
+
+    if (!member.name || (!member.email && !member.phone)) {
+        alert("Please enter your full name and either your email or phone number.");
+        return;
+    }
+
+    showPage("bankSetup");
+}
+
+function completeRegistration() {
+    member.bank = document.getElementById("bankName").value.trim();
+    member.accountName = document.getElementById("accountName").value.trim();
+    member.accountNumber = document.getElementById("accountNumber").value.trim();
+
+    if (!member.bank || !member.accountName || !member.accountNumber) {
+        alert("Please complete all bank information.");
+        return;
+    }
+
+    document.getElementById("welcomeName").textContent =
+        "Welcome, " + member.name + "!";
+
+    showPage("welcome");
+}
+
+function enterDashboard() {
+    document.getElementById("greeting").textContent =
+        "Welcome, " + member.name;
+
+    document.getElementById("memberLevel").textContent =
+        "Level " + member.level + " Member";
+
+    document.getElementById("helpGreeting").textContent =
+        "Hello, " + member.name + ". How can we help you today?";
+
+    document.getElementById("profileDetails").innerHTML =
+        "<strong>Name:</strong> " + escapeHTML(member.name) +
+        "<br><strong>Email:</strong> " + escapeHTML(member.email || "Not provided") +
+        "<br><strong>Phone:</strong> " + escapeHTML(member.phone || "Not provided") +
+        "<br><strong>Bank:</strong> " + escapeHTML(member.bank) +
+        "<br><strong>Account Name:</strong> " + escapeHTML(member.accountName) +
+        "<br><strong>Account Number:</strong> " + escapeHTML(member.accountNumber) +
+        "<br><strong>Membership:</strong> Level 0";
+
+    showPage("home");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(c) {
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[c];
+    });
+}
+
+function showPage(id, button) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.getElementById("navigation").style.display =
+        ["registration","bankSetup","welcome"].includes(id) ? "none" : "flex";
+
+    if (button) {
+        document.querySelectorAll(".menu button").forEach(item => {
+            item.classList.remove("selected");
+        });
+        button.classList.add("selected");
+    }
+}
+
+function logout() {
+    if (confirm("Are you sure you want to log out?")) {
+        showPage("registration");
+    }
+}
+
+function deleteAccount() {
+    alert("Account deletion will be connected to the secure account system.");
+}
+
+document.getElementById("levels").innerHTML =
+    membershipLevels.map(item => `
+        <div class="level">
+            <span class="badge">Membership Level ${item.level}</span>
+            <h3>Level ${item.level}</h3>
+            <strong>₦${item.amount.toLocaleString("en-NG")}</strong>
+            <p>Membership benefits and eligibility details will be displayed here.</p>
+            <button class="btn secondary" onclick="alert('Secure Paystack integration will be added in a later development stage.')">
+                SELECT LEVEL ${item.level}
+            </button>
+        </div>
+    `).join("");
+
+document.getElementById("withdrawalRules").innerHTML =
+    withdrawalLimits.map(item => `
+        <div class="level">
+            <h3>Level ${item.level}</h3>
+            <strong>${item.amount}</strong>
+            <p>Withdrawal day: ${item.level === 0 ? "Not available" : "Saturday"}</p>
+        </div>
+    `).join("");
+
+</script>
+
+<footer>
+    Christian Investment and Insurance (CII)<br>
+    Faith • Growth • God's Word
+</footer>
+
+</body>
+</html>
