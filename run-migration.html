@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CII Database Migration</title>
+</head>
+<body>
+  <h2>CII Registration Database Migration</h2>
+  <p>Enter your migration secret to proceed.</p>
+
+  <input
+    type="password"
+    id="secret"
+    placeholder="Migration secret"
+    autocomplete="off"
+  >
+
+  <button id="run">Run Migration</button>
+
+  <p id="result" role="status"></p>
+
+  <script>
+    const button = document.getElementById("run");
+    const secretInput = document.getElementById("secret");
+    const result = document.getElementById("result");
+
+    button.addEventListener("click", async () => {
+      const secret = secretInput.value.trim();
+
+      if (!secret) {
+        result.textContent = "Please enter your migration secret.";
+        return;
+      }
+
+      if (!confirm("Are you sure you want to run the CII database migration?")) {
+        return;
+      }
+
+      button.disabled = true;
+      result.textContent = "Running migration. Please wait...";
+
+      try {
+        const response = await fetch("/api/migrate-registration", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${secret}`
+          }
+        });
+
+        const data = await response.json();
+
+        result.textContent = data.message || "Migration response received.";
+
+        if (data.success) {
+          result.textContent = "SUCCESS: " + data.message;
+        }
+      } catch (error) {
+        result.textContent = "Request failed. Please check the deployment.";
+      } finally {
+        secretInput.value = "";
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
