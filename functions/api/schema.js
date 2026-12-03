@@ -1,16 +1,13 @@
 export async function onRequestGet({ env }) {
   try {
     const result = await env.DB.prepare(`
-      SELECT name, sql
-      FROM sqlite_master
-      WHERE type = 'table'
-      AND name NOT LIKE 'sqlite_%'
-      ORDER BY name
-    `).all();
+      SELECT COUNT(*) AS total_members
+      FROM members
+    `).first();
 
     return new Response(JSON.stringify({
       success: true,
-      tables: result.results
+      total_members: result.total_members
     }, null, 2), {
       headers: {
         "Content-Type": "application/json"
