@@ -1,3 +1,9 @@
+export async function onRequestGet({ env }) {
+  return Response.json({
+    migrationSecretConfigured: Boolean(env.CII_MIGRATION_SECRET),
+    databaseConfigured: Boolean(env.DB)
+  });
+}
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.CII_MIGRATION_SECRET) {
