@@ -43,15 +43,26 @@ export async function onRequestPost({ request, env }) {
 
     const counts = await env.DB.prepare(`
       SELECT
-        (SELECT COUNT(*) FROM members) AS members,
-        (SELECT COUNT(*) FROM verification_challenges) AS verifications
+        (SELECT COUNT(*) FROM members) AS old_members,
+        (SELECT COUNT(*) FROM members_new) AS new_members,
+        (SELECT COUNT(*) FROM verification_challenges) AS old_verifications,
+        (SELECT COUNT(*) FROM verification_challenges_new) AS new_verifications,
+        (SELECT COUNT(*) FROM member_bank_details) AS bank_details,
+        (SELECT COUNT(*) FROM member_security) AS security_records,
+        (SELECT COUNT(*) FROM referral_codes) AS referral_records,
+        (SELECT COUNT(*) FROM wallets) AS wallets,
+        (SELECT COUNT(*) FROM notifications) AS notifications,
+        (SELECT COUNT(*) FROM transactions) AS transactions,
+        (SELECT COUNT(*) FROM withdrawal_requests) AS withdrawals,
+        (SELECT COUNT(*) FROM reading_completions) AS reading_completions
     `).first();
 
-    if (counts.members !== 0 || counts.verifications !== 0) {
+    if (Object.values(counts).some(value => Number(value) !== 0)) {
       return Response.json(
         {
           success: false,
-          message: "Original tables are not empty. Migration stopped."
+          message: "Migration stopped: one or more protected tables contain records.",
+          counts
         },
         { status: 409 }
       );
@@ -83,4 +94,3 @@ export async function onRequestPost({ request, env }) {
     );
   }
 }
-// CII migration deployment update
